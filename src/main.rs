@@ -301,6 +301,9 @@ fn main() {
             println!("     The handle is created, the missing-library error disappears, and the first");
             println!("     GEMM dies with a general protection fault inside libamdhip64. The card is fine.");
             println!("     Fix: move this to a ROCm 7.2.x runtime and keep the payloads there instead.");
+            if arch == "gfx900" {
+                println!("     Full recipe: https://sophia-thickums.github.io/gfx900.html");
+            }
             problems += 1;
         } else if has {
             println!("  OK  {} — {} — machine code present.", name, arch);

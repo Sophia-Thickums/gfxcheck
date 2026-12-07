@@ -316,6 +316,9 @@ fn main() {
             println!("      into /opt/rocm*/lib/rocblas/library/ — and run them on a ROCm 7.2.x runtime,");
             println!("      not 10.x. For gfx900 the payloads come from ROCm 6.3.4's rocblas deb, and");
             println!("      the file that decides success is TensileLibrary_lazy_gfx900.dat.");
+            if arch == "gfx900" {
+                println!("      Full recipe: https://sophia-thickums.github.io/gfx900.html");
+            }
             problems += 1;
         }
         if g.driver.is_none() {

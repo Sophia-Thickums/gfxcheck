@@ -1,0 +1,17 @@
+[package]
+name = "gfxcheck"
+version = "0.1.0"
+edition = "2021"
+description = "Diagnose why an AMD GPU is not working with ROCm — and say exactly what to fix."
+license = "MIT"
+
+[[bin]]
+name = "gfxcheck"
+path = "src/main.rs"
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"
